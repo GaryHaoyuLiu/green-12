@@ -67,3 +67,7 @@ The count inequality is verified in Lean for every finite abelian group with den
 ## Supplement: one binary winding bit
 
 For an elementary binary group and one nontrivial character, the compressed count retaining only that character constraint is verified in Lean without a density hypothesis. This is a supplementary result, not the unrestricted conjecture. See the [proof notes](research/green-one-bit.md) and [Lean source and replay instructions](artifacts/green12-one-bit.zip).
+
+## Supplement: sparse regular hosts with a spectral bound
+
+A Lean-verified conditional result for square regular bipartite incidence matrices, including certain sparse cases with no fixed density floor. It requires the spectral and size hypotheses in the [proof notes](research/green-cheby-flat.md); see also the [Lean source](artifacts/green12-cheby-flat.zip). It does not change the unrestricted or universal density status.
