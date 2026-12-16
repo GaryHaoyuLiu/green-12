@@ -43,3 +43,7 @@ The Lean theorem `G12.green12_sixteen_over_129` proves Green #12 for any subset 
 ## Density at least 4/33
 
 The Lean theorem `G12.green12_four_over_33` proves Green #12 for any subset of a finite abelian group satisfying `4 * |G| <= 33 * |A|`, including equality. This improves on 16/129, but does not settle the unrestricted problem. See the [proof notes](research/green-4of33.md) and [Lean source and replay instructions](artifacts/green12-4of33.zip).
+
+## Density at least 3/25
+
+The Lean theorem `G12.green12_three_over_25` proves Green #12 in every finite abelian group when `3 * |G| <= 25 * |A|`, including equality. This improves 4/33 and does not settle the unrestricted problem. See the [proof notes](research/green-3of25.md) and [Lean source and replay instructions](artifacts/green12-3of25.zip).
