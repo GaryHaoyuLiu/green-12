@@ -39,3 +39,7 @@ The Lean theorem `G12.green12_one_eighth` proves Green #12 whenever the subset h
 ## Density at least 16/129
 
 The Lean theorem `G12.green12_sixteen_over_129` proves Green #12 for any subset of a finite abelian group satisfying `16 * |G| <= 129 * |A|`, including equality. This improves the 1/8 threshold and does not settle the unrestricted problem. See the [proof notes](research/green-16of129.md) and [Lean source and replay instructions](artifacts/green12-16of129.zip).
+
+## Density at least 4/33
+
+The Lean theorem `G12.green12_four_over_33` proves Green #12 for any subset of a finite abelian group satisfying `4 * |G| <= 33 * |A|`, including equality. This improves on 16/129, but does not settle the unrestricted problem. See the [proof notes](research/green-4of33.md) and [Lean source and replay instructions](artifacts/green12-4of33.zip).
