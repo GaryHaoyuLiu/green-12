@@ -63,3 +63,7 @@ The count inequality is verified in Lean for every finite abelian group with den
 ## Density at least 2/19
 
 The count inequality is verified in Lean for every finite abelian group with density at least 2/19, including equality. This is not the unrestricted conjecture. See the [proof notes](research/green-2of19.md) and [Lean source and replay instructions](artifacts/green12-2of19.zip).
+
+## Supplement: one binary winding bit
+
+For an elementary binary group and one nontrivial character, the compressed count retaining only that character constraint is verified in Lean without a density hypothesis. This is a supplementary result, not the unrestricted conjecture. See the [proof notes](research/green-one-bit.md) and [Lean source and replay instructions](artifacts/green12-one-bit.zip).
