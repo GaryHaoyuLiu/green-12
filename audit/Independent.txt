@@ -1,0 +1,12 @@
+'Independent.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent.comparison {G : Type} [AddCommGroup G] [Fintype G] (A : Finset G) (h : Nat.card G ≤ 7 * A.card) :
+  A.card ^ 15 ≤ Nat.card G ^ 5 * Nat.card { p // ∀ (i : Fin 5) (d : Fin 3), p.1 i + p.2 ⟨(↑i + ↑d) % 5, ⋯⟩ ∈ A }
+'Independent.singleton_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent.singleton_count :
+  Nat.card { p // ∀ (i : Fin 5), p.1 i + p.2 i ∈ {0} ∧ p.1 i + p.2 (i + 1) ∈ {0} ∧ p.1 i + p.2 (i + 2) ∈ {0} } = 7
+'Independent.strict_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent.strict_example :
+  Nat.card (ZMod 7) = 7 * {0}.card ∧
+    {0}.card ^ 15 <
+      Nat.card (ZMod 7) ^ 5 *
+        Nat.card { p // ∀ (i : Fin 5), p.1 i + p.2 i ∈ {0} ∧ p.1 i + p.2 (i + 1) ∈ {0} ∧ p.1 i + p.2 (i + 2) ∈ {0} }

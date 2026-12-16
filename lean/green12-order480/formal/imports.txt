@@ -1,0 +1,11 @@
+Mathlib.Algebra.Order.BigOperators.Ring.Finset
+Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality
+Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+Mathlib.Analysis.Matrix.PosDef
+Mathlib.Analysis.Matrix.Spectrum
+Mathlib.Data.Real.Basic
+Mathlib.Tactic.FieldSimp
+Mathlib.Tactic.Linarith
+Mathlib.Tactic.NormNum
+Mathlib.Tactic.Positivity
+Mathlib.Tactic.Ring

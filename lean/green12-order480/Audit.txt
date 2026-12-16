@@ -1,0 +1,11 @@
+G12.green12_order_480 {G : Type} [AddCommGroup G] [Fintype G] (A : Finset G) (hsize : Fintype.card G ≤ 480) :
+  A.card ^ 15 ≤
+    Fintype.card G ^ 5 * {p | ∀ (i : Fin 5), p.1 i + p.2 i ∈ A ∧ p.1 i + p.2 (i + 1) ∈ A ∧ p.1 i + p.2 (i + 2) ∈ A}.card
+'G12.green12_order_480' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G12.Finite.count480' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G12.Rect.tr480' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G12.green12_one_seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G12.Finite.seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G12.Finite.transfer_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G12.Finite.small_given_AB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G12.Finite.count_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

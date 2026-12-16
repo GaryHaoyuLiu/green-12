@@ -1,0 +1,25 @@
+# Green #12: machine-checked partial results
+
+This repository contains dated research snapshots for [Ben Green's Open Problem 12 (p. 9)](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=9). **It does not solve the unrestricted problem and makes no claim of priority.** The material has not been peer-reviewed. The proofs, formalizations and manuscript were developed in an AI-assisted research workflow with OpenAI Dot and collaborating AI agents. The audit checks the mathematical statements and proof dependencies, not novelty or publication status.
+
+Let G be a finite abelian group of order N, and let A be a subset of size m. Let L count labelled tuples (x,y) in G^5 × G^5 with x_i + y_(i+d) in A for every i modulo 5 and d in {0,1,2}. Repetitions are permitted. The target is m^15 ≤ N^5 L.
+
+## Verified statements
+
+| Scope | Lean theorem / material |
+| --- | --- |
+| Density at least 1/7 | [11-page manuscript](research/green-seventh.pdf), [LaTeX](research/green-seventh.tex), [reproducible Lean project](artifacts/green12-seventh.zip) |
+| Density at least 10/77 | `G12.green12_ten_seventy_sevenths`, [reproducible Lean project](artifacts/green12-10of77.zip) |
+| Group order at most 480, with no density restriction | `G12.green12_order_480`, [browsable Lean sources](lean/green12-order480/formal/G12/Final480.lean), [reproducible Lean project](artifacts/green12-order480.zip) |
+| Structural families and sufficient conditions | [Row covariance and a sparse quadratic family](artifacts/green12-row-bent-v1.zip), [sheared graph family](artifacts/green12-shear-v1.zip), [structured certificates](artifacts/green12-structured-certs-v2.zip) |
+| Reductions, not solutions | [Transfer of a counterexample to function graphs](artifacts/green12-graph-v1.zip), [critical-scale equivalence](artifacts/green12-critical-v1.zip), [quadratically padded equivalence](artifacts/green12-quadratic-v1.zip) |
+
+The structured bundle contains counterexamples **to stronger auxiliary statements or relaxations**, not a counterexample to Green #12. Each artifact documents its scope and the distinction between Lean proofs, exact computations, and paper arguments.
+
+## Reproduction
+
+For the primary theorem bundles, unzip the relevant archive and run `bash check.sh` at its root. The package installs or uses the pinned Lean toolchain and downloads the pinned Mathlib dependencies/cache. Review the script, then run it; a first build requires network access and adequate RAM/disk space. `Audit.lean` runs `#print axioms` on the formal theorems. The primary statements only require Lean's standard `propext`, `Classical.choice`, and `Quot.sound`.
+
+For the 1/7 result, [additional independent checks](audit/) re-express the original count with different Lean formulations and verify a strict example right at the density boundary. This excludes reading the result as an identity. The manuscript treats only the frozen 1/7 result and gives the proof in ordinary mathematical notation. For structural snapshots without a `check.sh`, follow their own README.
+
+Public snapshot: 2026-12-15. No repository-wide license has been selected.

@@ -1,0 +1,460 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=27mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,microtype}
+\definecolor{ink}{HTML}{193F56}
+\definecolor{marine}{HTML}{11615D}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=marine,citecolor=marine,
+ pdftitle={Green's five-rung inequality at density at least one seventh},
+ pdfauthor={Private research manuscript}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\textcolor{ink}{#1}}{#1}}}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt}
+\pagestyle{myheadings}
+\markright{\small\color{ink}Green's five-rung inequality\hspace{1em}\textnormal{\textperiodcentered}\hspace{1em}Private research manuscript}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\footnotesize\color{marine}\textsc{Private research manuscript}\quad / \quad 15 December 2026}\par
+\vspace{9pt}
+{\LARGE\bfseries\color{ink}Green's five-rung inequality at density\\[4pt] at least one seventh\par}
+\end{center}
+\begin{abstract}
+We prove the counting inequality in Problem 12 of Green's list for subsets of finite abelian groups of density at least \(1/7\). The proof applies more generally to nonnegative functions of mean one bounded by seven. For small Fourier fourth moment we bound the negative fifth moment of a transfer operator by a Gram matrix of antisymmetric character pairs. A single autocorrelation deficit controls two competing blocks. For larger fourth moment a rectangle positivity estimate suffices. The non-strict inequality has a Lean formalization. The argument does not settle the unrestricted problem.
+\end{abstract}
+
+\sect{The counting problem}
+Let \(G\) be a finite abelian group, \(N=|G|\), and \(A\subseteq G\) of size \(m\). Put \(I=\Z/5\Z\). Write \(L(A)\) for the number of pairs of functions \(x,y:I\to G\) with
+\begin{equation}\label{eq:condition}
+ x_i+y_i,\quad x_i+y_{i+1},\quad x_i+y_{i+2}\ \in A
+ \qquad(i\in I).
+\end{equation}
+These are labelled ten-tuples. Coordinates may coincide, and there is no quotient by translations or symmetries. Green asks whether the inequality below holds for all \(A\) \cite{Green}.
+
+\begin{theorem}\label{thm:set}
+If \(N\le 7m\), then \(N^5 L(A)\ge m^{15}\).
+\end{theorem}
+
+Unless indicated otherwise, an expectation over group elements uses independent uniform variables. We prove the following weighted version.
+\begin{theorem}\label{thm:weighted}
+If \(f:G\to[0,7]\) has \(\E f=1\), then
+\begin{equation}\label{eq:t}
+ t(f):=\E_{x,y\in G^I}\prod_{i\in I}\prod_{d=0}^2 f(x_i+y_{i+d})\ \ge 1.
+\end{equation}
+\end{theorem}
+\begin{proof}[Deduction of Theorem \ref{thm:set}]
+Since \(1\le N\le 7m\), we have \(m>0\). The function \(f=(N/m)\one_A\) has mean one and values in \([0,7]\). Direct substitution gives
+\[
+ t(f)=N^{-10}(N/m)^{15}L(A)=N^5L(A)/m^{15}.
+\]
+Thus \eqref{eq:t} gives exactly the claimed inequality, including the endpoint.
+\end{proof}
+\noindent
+The proof uses the rung and rectangle methods of Peng and Wu \cite{PW} and the quadratic test from the quarter-density argument \cite{Quarter}. We give all estimates needed here, making no claim of priority.
+
+\newpage
+\sect{Rungs and the Fourier fourth moment}
+Let \(\mu\) be uniform measure on \(G\). Set
+\[
+ W(a,b)=f(a+b),\qquad d\pi(a,b)=W(a,b)\dd\mu(a)\dd\mu(b).
+\]
+Each row and column of \(W\) has mean one. In particular \(\pi\) is a probability measure with uniform marginals. On \(L^2(\pi)\), with the first argument of the inner product conjugated, use the real symmetric kernel
+\[
+ T((a,b),(c,d))=W(a,d)W(c,b),\qquad
+ (Tv)(p)=\sum_q T(p,q)v(q)\pi(q).
+\]
+The space may be restricted to the support of \(\pi\). Equivalently, one can work with the ordinary matrix \(\sqrt{\pi(p)}\,T(p,q)\sqrt{\pi(q)}\), padding with zero rows and columns at null atoms. We use the kernel convention throughout, so, for instance, \(\tr T^j=\E_{p\sim\pi}T^j(p,p)\).
+
+\paragraph{Why five powers.}
+Take \(p_i=(x_i,y_{i+1})\). The change from \(x,y\) to \((p_i)_{i\in I}\) is bijective, even when coordinates repeat. The factor from the law of \(p_i\) is \(W(x_i,y_{i+1})\), and its edge to \(p_{i+1}\) contributes \(W(x_i,y_{i+2})W(x_{i+1},y_{i+1})\). Hence
+\begin{equation}\label{eq:trace}
+ t(f)=\E_{p_0,\ldots,p_4\sim\pi}\prod_{i\in I} T(p_i,p_{i+1})=\tr T^5.
+\end{equation}
+
+\paragraph{A lower bound from the constant vector.}
+Write the dual group additively as \(\widehat G\), with characters \(\chi_i\), and set
+\[
+ \widehat f(i)=\E_z f(z)\overline{\chi_i(z)}=s_i\alpha_i,\quad
+ s_i\ge0,\quad |\alpha_i|=1,\qquad u_0=0,\quad u_i=s_i\ (i\ne0).
+\]
+Take any unit phase when \(s_i=0\). We have \(s_0=\alpha_0=1\), \(s_i\le1\), and \(u_{-i}=u_i\) because \(f\) is real. Frequency sums are unnormalized. Put
+\[
+ x=\sum_i u_i^4,\qquad M=\sum_i u_i^2=\E f^2-1\le6,\qquad
+ h=T\one,\quad y=\E_\pi h .
+\]
+Indeed \(f^2\le7f\), and Parseval gives the formula for \(M\). Let \(g(v)=\E_z f(z)f(z+v)\). Integrating first over the two columns of the rectangle gives
+\[
+ y=\E_{a,b,c,d}W(a,b)W(c,b)W(a,d)W(c,d)
+   =\E_v g(v)^2=\sum_i s_i^4=1+x,
+\]
+since \(\widehat g(i)=s_i^2\). The largest eigenvalue is at least \(y=\ip{\one}{T\one}\). Thus, with eigenvalues counted with multiplicity,
+\begin{equation}\label{eq:nu}
+ \tr T^5\ge(1+x)^5-\nu,\qquad \nu=\sum_{\lambda(T)<0}|\lambda(T)|^5 .
+\end{equation}
+We estimate \(\nu\) for \(x\le21/200\). Above that threshold we bound the trace directly.
+
+\newpage
+\sect{Controlling negative eigenvalues by a Gram matrix}
+Fix an arbitrary ordering of \(\widehat G\) with \(0\) first. Define
+\[
+ b_{ij}(a,b)=\chi_i(a)\overline{\chi_j(b)},\qquad
+ q_{ij}=\frac{\alpha_i b_{ij}-\alpha_j b_{ji}}{\sqrt2}\quad(i<j).
+\]
+The \(b_{ij}\) form an orthonormal basis for product measure \(\mu^2\), so the \(q_{ij}\) form an orthonormal family for that measure. The relevant inner products for the rung measure are instead
+\begin{equation}\label{eq:inner}
+ \ip{b_{ij}}{b_{kl}}_\pi=\one_{i+j=k+l}\widehat f(i-k).
+\end{equation}
+To see this, substitute \(b=z-a\) in the integral. The average over \(a\) imposes the frequency constraint and the remaining integral over \(z\) gives the stated coefficient.
+
+\begin{lemma}\label{lem:gram}
+Let \(U\) have columns \(\sqrt{s_i s_j}\,q_{ij}\) for \(i<j\) in \(L^2(\pi)\). Then
+\[
+ -T\preceq UU^*,\qquad \nu\le\tr (U^*U)^5 .
+\]
+\end{lemma}
+\begin{proof}
+For \(v_{ij}=\alpha_i b_{ij}\), Fourier inversion of \(W(a,d)\) and the conjugate expansion of \(W(c,b)\) give the operator identity
+\[
+ T=\sum_{i,j}s_i s_j v_{ij} v_{ji}^* ,
+\]
+where \(v w^*\) means \(z\mapsto v\ip{w}{z}_\pi\). The terms \(i=j\) are positive semidefinite. For \(i<j\), put \(p_{ij}=(v_{ij}+v_{ji})/\sqrt2\). The two ordered terms together are \(s_i s_j(p_{ij}p_{ij}^*-q_{ij}q_{ij}^*)\), proving the first assertion. For each unit negative eigenvector \(z\) of \(T\) with eigenvalue \(\lambda\), Jensen's inequality in an eigenbasis of \(UU^*\) gives
+\[
+ |\lambda|^5\le\ip{z}{UU^*z}^5\le\ip{z}{(UU^*)^5z}.
+\]
+Sum over an orthonormal basis of the negative eigenspace and use \(\tr(UU^*)^5=\tr(U^*U)^5\).
+\end{proof}
+
+Split the columns into the pairs \((0,h)\) and the pairs of distinct nonzero frequencies. For this proof only, \(A\) below denotes a matrix block, not the subset:
+\[
+ U^*U=\begin{pmatrix}A&B\\ B^*&Q\end{pmatrix},\qquad
+ a=\norm A_5,\quad b=\norm B_5,\quad c=\norm Q_5.
+\]
+Here \(\norm X_5^5\) is the sum of fifth powers of singular values, with empty blocks contributing zero. We use the following bound.
+\begin{lemma}\label{lem:block}
+For the above Gram matrix,
+\begin{equation}\label{eq:block}
+ \nu\le a^5+c^5+5b^2(a+c)(a^2+c^2+b^2).
+\end{equation}
+\end{lemma}
+
+
+\newpage
+\begin{proof}[Proof of Lemma \ref{lem:block}]
+Count cyclic words in the block expansion by the number of changes of block. There can be zero, two or four changes. By cyclicity of the trace,
+\begin{align*}
+ \tr (U^*U)^5={}&a^5+c^5+5\sum_{r=0}^3\tr(A^r BQ^{3-r} B^*)\\
+ &+5\tr\big(A(BB^*)^2\big)+5\tr\big(Q(B^*B)^2\big).
+\end{align*}
+For two changes, one can start at the unique \(B\); for four, at the unique diagonal block. These choices account for the factor five.
+
+Diagonalize \(A,Q\) in their respective spaces, with eigenvalues \(a_i,c_j\ge0\), and put \(d_{ij}=|B_{ij}|^2\) in these bases. The row sums of \(d\) are the diagonal entries of \(BB^*\), and similarly for the columns and \(B^*B\). Jensen gives
+\[
+ \sum_i\Big(\sum_jd_{ij}\Big)^{5/2}\le\tr(BB^*)^{5/2}=b^5.
+\]
+Thus \(\sum_{ij}d_{ij}a_i^3\le b^2a^3\) by H\"older, and the column bound gives \(\sum_{ij}d_{ij}c_j^3\le b^2 c^3\). Interpolating these two bounds by H\"older with weights \(d_{ij}\) gives
+\[
+ \tr(A^r BQ^{3-r}B^*)=\sum_{ij}d_{ij}a_i^r c_j^{3-r}
+ \le b^2a^r c^{3-r}.
+\]
+Finally, in an eigenbasis of \(BB^*\), the diagonal entries of \(A\) have fifth-power sum at most \(a^5\) by Jensen. Another application of H\"older gives \(\tr(A(BB^*)^2)\le ab^4\); the other four-change term is at most \(cb^4\). Summing and applying Lemma \ref{lem:gram} proves \eqref{eq:block}.
+\end{proof}
+
+\sect{A shared deficit for the two frequency blocks}
+If \(x=0\), Fourier inversion gives \(f=1\), so \(t(f)=1\). Assume \(x>0\) and define
+\begin{equation}\label{eq:deficit}
+ P_h=\sum_i u_i^2u_{i-h}^2,\qquad
+ \delta=x^{-2}\sum_h u_h^4(x-P_h).
+\end{equation}
+By Cauchy--Schwarz, \(0\le P_h\le x\), and thus \(0\le\delta\le1\). Small \(\delta\) means that, on average over the shifts weighted by \(u_h^4\), the sequence \(u_i^2\) changes little under translation. This will suppress the cross block. Large \(\delta\) will instead suppress an error term in \(Q\).
+
+\paragraph{The first block.}
+By \eqref{eq:inner}, \(A\) is diagonal with entries \(s_h(1-s_h)\) for \(h\ne0\). Maximizing \(z(1-z)^5\) on \([0,1]\), at \(z=1/6\), gives
+\begin{equation}\label{eq:a}
+ a^5=\sum_{h\ne0}s_h^5(1-s_h)^5\le(5^5/6^6)x .
+\end{equation}
+
+\newpage
+\paragraph{The cross block.}
+For \(h,j,k\ne0\) with \(j<k\), the four terms in \eqref{eq:inner} give a cancellation:
+\begin{equation}\label{eq:cancel}
+ \ip{q_{0h}}{q_{jk}}_\pi
+ =\one_{h=j+k}\frac{(s_j-s_k)(1+\overline{\alpha_h}\alpha_j\alpha_k)}2 .
+\end{equation}
+For example, the first term is \(\alpha_j\widehat f(-j)/2=s_j/2\) when \(h=j+k\), and the last two sum to \(\overline{\alpha_h}\alpha_j\alpha_k(s_j-s_k)/2\). In particular, different rows of \(B\) have disjoint column supports. The squared norm of row \(h\) is at most
+\begin{equation}\label{eq:row}
+ u_h\sum_{\substack{j<k,\ j+k=h\\j,k\ne0}} u_j u_k(u_j-u_k)^2
+ \ \le\ u_h\min\left\{\frac4{27}x,\ \frac{x-P_h}{4}\right\}.
+\end{equation}
+For the first estimate, each \(j\) has at most one partner, and
+\(uv(u-v)^2\le(4/27)(u^4+v^4)\) for \(u,v\ge0\): divide by the fourth power of the larger nonzero entry and use \(\max_{[0,1]}r(1-r)^2=4/27\). For the second, \(4uv(u-v)^2\le(u^2-v^2)^2\). Enlarging the sum of squared differences to all ordered pairs and dividing by two gives
+\[
+ \frac12\sum_j(u_j^2-u_{h-j}^2)^2=x-P_h
+\]
+by evenness. Fixed points \(j=h-j\) contribute zero.
+
+Put \(m_h=\min\{4/27,(1-P_h/x)/4\}\). Since \(BB^*\) is diagonal, \eqref{eq:row} and H\"older with exponents \(4/3,4\) give
+\begin{align}
+ b^5&\le x^{5/2}\sum_h u_h^{5/2}m_h^{5/2}\notag\\
+ &\le x^{5/2}(4/27)^{9/4} M^{3/4}
+            \Big(\sum_h u_h^4m_h\Big)^{1/4}\notag\\
+ &\le (4/27)^{9/4}M^{3/4}x^{11/4}(\delta/4)^{1/4}.
+ \label{eq:b}
+\end{align}
+Indeed \(u_h^{5/2}m_h^{1/4}=(u_h^2)^{3/4}(u_h^4m_h)^{1/4}\), and \(\sum_h u_h^4m_h\le x\delta/4\).
+
+\paragraph{The nonconstant block.}
+For each pair \(e=(i,j)\) of distinct nonzero modes with \(i<j\), set \(\lambda_e=u_i u_j\), and define
+\[
+ D=\diag(\lambda_e),\qquad R=Q-D,\qquad S=\tr D^3R^2 .
+\]
+The Gram matrix with the same columns under product measure is \(D\). Since the density of \(\pi\) relative to product measure lies in \([0,7]\), we have
+\begin{equation}\label{eq:loewner}
+ 0\preceq Q\preceq7D,\qquad -6D\preceq R\preceq6D .
+\end{equation}
+This argument also covers zero diagonal entries of \(D\).
+
+\newpage
+\sect{The weighted error and the fifth trace}
+\begin{lemma}\label{lem:projection}
+The error in the nonconstant block satisfies \(S\le\tfrac12 x^3(1-\delta)\).
+\end{lemma}
+\begin{proof}
+Write \(F_i=\widehat{f-1}(i)\), so \(|F_i|=u_i\) and \(F_{-i}=\overline{F_i}\). The centered Gram entries give
+\[
+ S=\sum_{e,e'}\lambda_e^4\lambda_{e'}
+      \big|\ip{q_e}{(W-1)q_{e'}}_{\mu^2}\big|^2 .
+\]
+This includes the diagonal terms. For fixed \(e=(i,j)\) put
+\[
+ z_{kl}=\ip{q_e}{(W-1)b_{kl}}_{\mu^2}
+ =\one_{i+j=k+l}
+ \frac{\overline{\alpha_i}F_{i-k}-\overline{\alpha_j}F_{j-k}}{\sqrt2}.
+\]
+If \(i+j=k+l\), then \(F_{i-l}=\overline{F_{j-k}}\) and \(F_{j-l}=\overline{F_{i-k}}\), so \(z_{lk}=-\overline{\alpha_i\alpha_j}\,\overline{z_{kl}}\). In all cases \(|z_{kl}|=|z_{lk}|\). Thus for \(k<l\),
+\[
+ u_k u_l\left|\frac{\alpha_k z_{kl}-\alpha_l z_{lk}}{\sqrt2}\right|^2
+ \le 2u_k u_l|z_{kl}|^2
+ \le u_k^2|z_{kl}|^2+u_l^2|z_{lk}|^2 .
+\]
+Sum the two ordered contributions, allowing the nonnegative extra terms from diagonal and zero indices. For each \(i,j,k\), only \(l=i+j-k\) can contribute. With \(Z_{ik}=\overline{\alpha_i}F_{i-k}\),
+\begin{align*}
+ S&\le \tfrac12\sum_k u_k^2\sum_{i<j}u_i^4u_j^4 |Z_{ik}-Z_{jk}|^2\\
+ &=\tfrac12\sum_k u_k^2
+ \left(x\sum_i u_i^4u_{i-k}^2-\left|\sum_i u_i^4 Z_{ik}\right|^2\right)\\
+ &\le \tfrac12 x\sum_i u_i^4 P_i=\tfrac12 x^3(1-\delta).
+\end{align*}
+The equality is the weighted variance identity, obtained by expanding the square and summing over unordered pairs. We have not divided by two in the group.
+\end{proof}
+
+\paragraph{The diagonal contribution.}
+Let \(t_*=\max_i u_i\le x^{1/4}\). Since the constant Fourier mode of \(f-1\) vanishes, expansion on the diagonal gives \(|R_{ee}|\le\lambda_e u_{i-j}\le t_*\lambda_e\). Also,
+\begin{equation}\label{eq:d}
+ \tr D^5=\sum_{i<j}u_i^5u_j^5
+ \le\tfrac12\sum_i u_i^6(x-u_i^4)\le\frac{x^{5/2}}{3\sqrt3}.
+\end{equation}
+Indeed \(2u_iu_j\le u_i^2+u_j^2\) gives the first inequality. For the second use \(w(x-w^2)\le2x^{3/2}/(3\sqrt3)\) on \(0\le w\le\sqrt x\) with \(w=u_i^2\).
+
+
+\newpage
+\begin{lemma}\label{lem:q}
+The last block satisfies
+\begin{equation}\label{eq:c}
+ c^5\le(1+5t_*)\frac{x^{5/2}}{3\sqrt3}+466x^3(1-\delta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a unit eigenvector \(v\) of \(R\) with eigenvalue \(\rho\), \eqref{eq:loewner} gives \(|\rho|\le6\ip v{Dv}\). For \(j=2,3,4,5\), the power-mean inequality for the spectral measure of \(D\) on \(v\) therefore implies
+\[
+ |\rho|^{j-2}\ip v{D^{5-j}v}
+ \le 6^{j-2}\ip v{D^3v}.
+\]
+In fact the two powers of \(D\) on the left after substitution have total order three. Multiply by \(\rho^2\) and sum over an eigenbasis of \(R\) to obtain
+\begin{equation}\label{eq:smalltr}
+ \tr(D^{5-j}|R|^j)\le6^{j-2}S,\qquad |R|=(R^2)^{1/2}.
+\end{equation}
+Cyclic expansion, without assuming that \(D\) and \(R\) commute, gives
+\begin{align*}
+ c^5=\tr Q^5={}&\tr D^5+5\tr D^4 R\\
+ &+5\tr D^3R^2+5\tr D^2RDR\\
+ &+5\tr D^2R^3+5\tr DRDR^2\\
+ &+5\tr DR^4+\tr R^5 .
+\end{align*}
+The term linear in \(R\) need not vanish. The diagonal bound above gives \(\abs{\tr D^4R}\le t_*\tr D^5\).
+
+For the mixed terms use the following observation for Hermitian \(H,K\), with \(H\) diagonalized and eigenvalues \(s_i\):
+\begin{align*}
+ |\tr H^2KHK|
+ &\le\frac12\sum_{i,j}
+  (|s_i|^2|s_j|+|s_j|^2|s_i|)\,|K_{ij}|^2\\
+ &\le\frac12\sum_{i,j} (|s_i|^3+|s_j|^3)|K_{ij}|^2
+  =\tr |H|^3 K^2.
+\end{align*}
+For \((H,K)=(D,R)\) this bounds the second two-\(R\) term by \(S\) before its coefficient. For \((H,K)=(R,D)\), cyclicity gives the analogous bound \(\tr D^2|R|^3\) for the mixed three-\(R\) term. The remaining terms of order at least two are directly bounded by \eqref{eq:smalltr}, since \(D\) is positive semidefinite and \(R^j\preceq |R|^j\). Consequently
+\[
+ c^5\le(1+5t_*)\tr D^5+
+ (10+10\cdot6+5\cdot6^2+6^3)S .
+\]
+The coefficient is \(466\). Equations \eqref{eq:d} and Lemma \ref{lem:projection} prove \eqref{eq:c}; we have weakened the factor \(1/2\) to \(1\) in that last substitution.
+\end{proof}
+
+\newpage
+\sect{Closing the small-moment range}
+Suppose \(0<x\le x_0=21/200\). Define
+\[
+ w=(x/x_0)^{1/10},\qquad v=\delta^{1/10},\qquad
+ \alpha=\frac a{x^{1/5}},\quad \beta=\frac{b^2}{x^{2/5}},
+ \quad \gamma=\frac c{x^{1/5}}.
+\]
+Both \(w\) and \(v\) lie in \([0,1]\). All terminating decimals below are exact rationals. Equations \eqref{eq:a}, \eqref{eq:b} and \eqref{eq:c} imply
+\begin{equation}\label{eq:num}
+ \alpha\le0.59,\qquad \beta\le0.056\,w^7v,\qquad
+ \gamma^5\le(5.164-5.138v^{10})w^7 .
+\end{equation}
+Here are details of the numerical estimates. For the first two, raise to powers five and ten, respectively. Since \(M\le6\),
+\[
+ \alpha^5\le 5^5/6^6<0.59^5,\qquad
+ \beta^{10}\le (4/27)^9\,6^3 x_0^7 w^{70}v^{10}/4
+ \le 0.056^{10} w^{70}v^{10}.
+\]
+For the third use \(t_*\le x_0^{1/4}<0.57\), so that \(1+5t_*\le77/20\), and
+\[
+ (77/20)^2 x_0^3/27<0.026^2,\qquad 466x_0^2<5.138.
+\]
+Thus \(\gamma^5\le 0.026 w^{15}+5.138(1-v^{10})w^{20}\), proving \eqref{eq:num}. In particular \(\gamma\le1.39\) since \(5.164<1.39^5\).
+
+By \eqref{eq:block}, the contribution of the mixed words to \(\nu/x\) is bounded by
+\begin{align*}
+ 5\beta(\alpha+\gamma)(\alpha^2+\gamma^2+\beta)
+ &\le 5(0.056)(0.59+1.39)\\[-2pt]
+ &\qquad{}\cdot(0.59^2+1.39^2+0.056)\,w^7 v\\
+ &\le1.30\,w^7 v .
+\end{align*}
+The shared deficit is useful here: the large mixed term and the large last block cannot occur at the same value of \(v\). The function \(1.30v-5.138v^{10}\) attains its maximum at \(v_*=(1.30/51.38)^{1/9}<0.67\), with value \(0.9\cdot1.30v_*<0.784\). Using \(0.59^5<0.072\) gives
+\[
+ \nu/x\le0.072+5.948w^7<5+1.05w^{10}=5+10x .
+\]
+For the strict inequality use \(w^7\le w^5\) and \(w^{10}\ge2w^5-1\): the difference is at least \(3.878-3.848w^5\ge0.030\). Finally \eqref{eq:nu} yields
+\[
+ t(f)\ge(1+x)^5-\nu>(1+x)^5-5x-10x^2\ge1 .
+\]
+This finishes the small-moment case, including \(x=0\) as treated in Section 4.
+
+\newpage
+\sect{Rectangle positivity and a quadratic test}
+For the rest of the proof we no longer use the character decomposition. Only nonnegativity, the two mean-one conditions on \(W\), and \(W\le7\) are needed. Let \(H\) be multiplication by the degree \(h=T\one\), and put \(m_j=\E_\pi h^j\), so \(m_1=y\). We first recall the rectangle argument of \cite{PW}.
+
+\begin{lemma}\label{lem:rect}
+The operator \(K=T+H/3\) is positive semidefinite. Consequently
+\begin{equation}\label{eq:h}
+ \ip h{Th}\ge\frac{4m_2^2}{3y}-\frac13m_3.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For real \(z\) on rung space, use the four values of \(z\) at \((a,b),(a,d),(c,b),(c,d)\) under the unnormalized measure
+\[
+ W(a,b)W(a,d)W(c,b)W(c,d)\dd\mu(a)\dd\mu(b)\dd\mu(c)\dd\mu(d).
+\]
+Write \(M,O,R,C\) for the integrals respectively of a corner square, a product at opposite corners, a same-row product, and a same-column product. These are well defined by symmetry under row and column swaps. In particular \(M=\ip z{Hz}\) and \(O=\ip z{Tz}\).
+For fixed \(a,c\), put \(r_s=\E_b W(a,b)W(c,b)z(s,b)\) for \(s=a,c\). Then \(R\) is the average of \((r_a^2+r_c^2)/2\), and \(O\) that of \(r_a r_c\). Hence \(R\ge|O|\), and likewise \(C\ge|O|\). Integrating the square of the alternating sum of the four values gives \(4(M+O-R-C)\ge0\). Thus \(M+O\ge-2O\), proving positivity, also for complex tests by taking real and imaginary parts.
+Since \(K\one=4h/3\), Cauchy--Schwarz for the form \(K\) gives
+\[
+ \ip h{Kh}\ge|\ip h{K\one}|^2/\ip{\one}{K\one}=4m_2^2/(3y).
+\]
+Subtracting \(m_3/3\) proves \eqref{eq:h}.
+\end{proof}
+
+Following the quadratic-test approach of \cite{Quarter}, take \(P=T^2-HT/6\). Direct expansion and cyclicity, keeping the order of the factors, give
+\begin{equation}\label{eq:pexp}
+ \tr P^*KP=\tr T^5+\tfrac1{36}\tr HTHT^2
+             -\tfrac19\tr H^2 T^3+\tfrac1{108}\tr H^3T^2 .
+\end{equation}
+In the first mixed trace the weight \(h(p)h(q)\) multiplies the symmetric nonnegative kernel \(T(p,q)T^2(q,p)\) integrated against \(\pi(p)\pi(q)\). Replacing the weight by \((h(p)^2+h(q)^2)/2\) gives \(\tr HTHT^2\le\tr H^2T^3\). Also \(0\le T(p,q)\le49\), so \(T^2(p,p)\le49h(p)\). Rearranging \eqref{eq:pexp} yields
+\begin{equation}\label{eq:rectresult}
+ \tr T^5\ge\tr P^*KP+\tfrac1{12}\tr H^2 T^3-\tfrac{49}{108}m_4 .
+\end{equation}
+
+\newpage
+\sect{Closing the large-moment range}
+For a fixed \(p=(a,b)\) use independent row and column variables \(c,d\) with laws \(W(c,b)\dd\mu(c)\) and \(W(a,d)\dd\mu(d)\). Let \(c',d'\) be independent copies. Then \(h(p)=\E W(c,d)\) for these laws, and expanding the three kernels gives
+\begin{align*}
+ T^3(p,p)&=\E W(c,d)W(c',d)W(c,d')W(c',d')\\
+ &=\E_{c,c'}(\E_d W(c,d)W(c',d))^2\\
+ &\ge\big(\E_d(\E_c W(c,d))^2\big)^2\ge h(p)^4.
+\end{align*}
+Thus \(\tr H^2T^3\ge m_6\).
+
+To estimate the first term of \eqref{eq:rectresult}, note that \(P\one=Th-h^2/6\), with a pointwise square. Since \(\one\) is a unit vector and \(K\succeq0\), setting \(s=5y^2/6\) gives
+\begin{align*}
+ \tr P^*KP&\ge\ip{P\one}{KP\one}
+ \ge 2s\ip{P\one}{K\one}-s^2\ip{\one}{K\one}\\
+ &=\tfrac{20}9y^2(\ip h{Th}-m_3/6)-\tfrac{25}{27}y^5\\
+ &\ge\tfrac{25}{27}y^5+\tfrac{20}9y^2
+ \left(\tfrac83y(m_2-y^2)-\tfrac12(m_3-y^3)\right).
+\end{align*}
+The last step uses \eqref{eq:h} and \(m_2^2/y\ge2ym_2-y^3\).
+
+Put \(r=h/y\). Since \(\E_\pi r=1\), we can replace \(r^j-1\) inside expectations by \(r^j-1-j(r-1)\). Factoring out \((r-1)^2\) in each such term of \eqref{eq:rectresult} gives
+\begin{align*}
+ \tr T^5 &\ge y^4\left(\tfrac{25}{27}y+\tfrac1{12}y^2-\tfrac{49}{108}\right)
+           +y^5\E_\pi\big[(r-1)^2 F_y(r)\big],\\
+ F_y(r)&=\tfrac{20}9(\tfrac53-r/2)
+  +\tfrac y{12}(r^4+2r^3+3r^2+4r+5)-\tfrac{49}{108y}(r^2+2r+3).
+\end{align*}
+For \(r\ge0\), \(y\ge1\), we have \(F_y(r)\ge F_1(r)\) and
+\[
+ 108F_1(r)=9r^4+18r^3-22r^2-182r+298>0.
+\]
+Indeed \(9r^4-22r^2\ge-121/9\), while the tangent line at \(q=15/8\) gives \(18r^3\ge54q^2r-36q^3\). Both \(54q^2-182\) and \(298-121/9-36q^3\) are positive.
+
+The remaining scalar lower bound is increasing for \(y\ge1\), as both factors are positive and increasing. When \(x\ge21/200\), \(y\ge221/200\), so
+\[
+ \tr T^5\ge\left(\tfrac{221}{200}\right)^4
+ \left(\tfrac{25}{27}\tfrac{221}{200}+\tfrac1{12}\left(\tfrac{221}{200}\right)^2
+ -\tfrac{49}{108}\right)>1.00068 .
+\]
+Together with Section 6 this proves Theorem \ref{thm:weighted}. \hfill\(\square\)
+
+
+\newpage
+\appendix
+\sect{Statement fidelity and formal verification}
+\paragraph{Scope.}
+The only extra restriction in Theorem \ref{thm:set} relative to Green's question is \(N\le7m\). There is no lower bound on group order, odd-order assumption, symmetry of \(A\), or assumed Fourier estimate. The cutoff \(21/200\) is an internal case split covering every real value of \(x\), not a hypothesis. In particular, \eqref{eq:trace} is an identity, whereas the bound on its value is an inequality.
+
+\paragraph{A strict example.}
+Take \(G=\Z/7\Z\) and \(A=\{0\}\), at the density endpoint. The constraints \(x_i+y_{i+1}=x_{i+1}+y_{i+1}=0\) force all \(x_i\) to equal some \(a\) and all \(y_i\) to equal \(-a\). All seven choices work, so \(N^5L(A)=7^6=117649>1=m^{15}\). In contrast \(A=G\) gives \(L(A)=N^{10}\) and equality. The paper proof in fact gives strictness for \(x>0\); the general formal claim reported below is non-strict.
+
+\paragraph{Formal statements.}
+The accompanying frozen proof uses Lean 4.30.0 and Mathlib 4.30.0. In \texttt{G12/Final.lean}, \texttt{G12.green12\_one\_seventh} counts pairs of functions \(\mathtt{Fin}\ 5\to G\) by filtering the full finite set of assignments with the three conjuncts in \eqref{eq:condition}. The proof uses \texttt{G12.Finite.seventh} in \texttt{Close.lean} for the weighted trace inequality. The files \texttt{Cyclic.lean} and \texttt{Count.lean} implement the passage between the finite count and the trace. The count is not defined in terms of a spectral bound.
+
+Two additional checks outside the frozen archive re-express the same theorem. In \texttt{ExternalStatement.lean}, offsets are elements \(d\) of \(\mathtt{Fin}\ 5\) with \(d<3\). In \texttt{Independent.lean}, a subtype cardinality uses \(d\in\mathtt{Fin}\ 3\) and explicit natural-number remainders \((i+d)\bmod 5\); this file also verifies the seven solutions and strict example above. These are independent checks of the formulation, not independent analytic proofs.
+
+\paragraph{Reproduction and disclosure.}
+In the frozen source package, run \texttt{bash check.sh} as described in its README. The reported \texttt{\#print axioms} output for both main declarations is exactly \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. No admitted lemma or additional axiom is among these dependencies. This verifies the formal statements, not the transcription of the prose or any novelty claim.
+
+The argument, formalization and exposition were developed in an AI-assisted research session with OpenAI Dot and collaborating AI agents. This private draft does not represent independent human peer review.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{Green} B. Green, \href{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf}{\emph{Open problems}}, Problem 12, p.~9.
+\bibitem{PW} Q. Peng and P. Wu, \emph{Operator positivity, fourth-moment and density bounds, and bridge inequalities for Sidorenko's conjecture on odd M\"obius ladders}, 10 Dec.\ 2026. \href{https://doi.org/10.5281/zenodo.25032663}{doi:10.5281/zenodo.25032663}.
+\bibitem{Quarter} C. Davis et al., \href{https://itsdavis.com/solved-conjectures/results/green-12-abelian-mobius-ladder/quarter/}{Green 12: quarter-density argument}, online research notes, 12 Dec.\ 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
+

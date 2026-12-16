@@ -1,0 +1,136 @@
+info: green12: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+info: mathlib: running post-update hooks
+ℹ [2590/2595] Built G12.Gram (766ms)
+info: G12/Gram.lean:196:0: 'G12.Gram.exchangeEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Gram.lean:197:0: 'G12.Gram.bareInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Gram.lean:198:0: 'G12.Gram.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Gram.lean:199:0: 'G12.Gram.offMomentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Gram.lean:200:0: 'G12.Gram.normFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Gram.lean:201:0: 'G12.Gram.scalarBlockTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2592/2598] Built G12.Common (6.2s)
+ℹ [2593/2598] Built G12.Spectral (3.2s)
+info: G12/Spectral.lean:163:0: 'G12.Spectral.gram_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2594/2644] Built G12.GramFinite (2.5s)
+info: G12/GramFinite.lean:95:0: 'G12.Finite.finiteCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/GramFinite.lean:96:0: 'G12.Finite.finiteOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/GramFinite.lean:97:0: 'G12.Finite.finiteFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2919/2951] Replayed Green
+info: Green.lean:137:0: 'Green.count_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Green.lean:138:0: 'Green.accepted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2920/2951] Built G12.Words (2.9s)
+info: G12/Words.lean:168:0: 'G12.Block.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2921/2951] Built G12.Block (2.7s)
+info: G12/Block.lean:193:0: 'G12.Block.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2923/2951] Built G12.Rungs (365ms)
+info: G12/Rungs.lean:100:0: 'G12.Rungs.scaledTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Rungs.lean:101:0: 'G12.Rungs.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2924/2951] Replayed Guards
+info: Guards.lean:109:0: 'Guards.firstBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Guards.lean:110:0: 'Guards.crossBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Guards.lean:111:0: 'Guards.qDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Guards.lean:112:0: 'Guards.breakpoints' does not depend on any axioms
+info: Guards.lean:113:0: 'Guards.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Guards.lean:114:0: 'Guards.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Guards.lean:115:0: 'Guards.highMain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2925/2951] Built G12.Deficit (1.3s)
+info: G12/Deficit.lean:125:0: 'G12.Deficit.crossDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Deficit.lean:126:0: 'G12.Deficit.mainMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Deficit.lean:127:0: 'G12.Deficit.orderedMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2926/2951] Built G12.Rect (2.3s)
+info: G12/Rect.lean:189:0: 'G12.Rect.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Rect.lean:190:0: 'G12.Rect.S_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Rect.lean:281:0: 'G12.Rect.localC4' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2927/2951] Built G12.TraceMix (3.3s)
+info: G12/TraceMix.lean:58:0: 'G12.TraceMix.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/TraceMix.lean:111:0: 'G12.TraceMix.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/TraceMix.lean:112:0: 'G12.TraceMix.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/TraceMix.lean:159:0: 'G12.TraceMix.diagonal_pair_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/TraceMix.lean:218:0: 'G12.TraceMix.basis_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/TraceMix.lean:253:0: 'G12.TraceMix.loewner_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/TraceMix.lean:273:0: 'G12.TraceMix.scalar_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/TraceMix.lean:312:0: 'G12.TraceMix.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/TraceMix.lean:350:0: 'G12.TraceMix.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/TraceMix.lean:351:0: 'G12.TraceMix.seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2928/2951] Built G12.Swap (3.5s)
+info: G12/Swap.lean:223:0: 'G12.Finite.wvecUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Swap.lean:224:0: 'G12.Finite.hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Swap.lean:225:0: 'G12.Finite.matrixGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Swap.lean:226:0: 'G12.Finite.rayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Swap.lean:236:0: 'G12.Finite.transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Swap.lean:238:0: 'G12.Finite.invFourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Swap.lean:239:0: 'G12.Finite.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2929/2951] Replayed Seventh
+info: Seventh.lean:99:0: 'Seventh.rowDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seventh.lean:100:0: 'Seventh.rowUnordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seventh.lean:101:0: 'Seventh.tracePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seventh.lean:102:0: 'Seventh.thresholds' does not depend on any axioms
+info: Seventh.lean:103:0: 'Seventh.deficitMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seventh.lean:104:0: 'Seventh.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seventh.lean:105:0: 'Seventh.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seventh.lean:106:0: 'Seventh.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seventh.lean:107:0: 'Seventh.highMain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2930/2951] Built G12.CrossPower (1.4s)
+info: G12/CrossPower.lean:76:0: 'G12.Cross.weightedFourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/CrossPower.lean:77:0: 'G12.Cross.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2931/2951] Built G12.Ordered (1.9s)
+ℹ [2932/2951] Built G12.Count (2.6s)
+info: G12/Count.lean:105:0: 'G12.Finite.trace_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Count.lean:106:0: 'G12.Finite.count_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Count.lean:107:0: 'G12.Finite.count_via_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2933/2951] Built G12.Small (3.6s)
+info: G12/Small.lean:118:0: 'G12.Small.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2934/2951] Built G12.Large (2.3s)
+info: G12/Large.lean:44:0: 'G12.Large.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2935/2951] Built G12.Pairs (1.9s)
+ℹ [2936/2951] Built G12.Cyclic (1.8s)
+info: G12/Cyclic.lean:34:0: 'G12.cyclic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2937/2951] Built G12.BigTrace (2.7s)
+info: G12/BigTrace.lean:219:0: 'G12.Rect.tr_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2938/2951] Built G12.Projection (3.8s)
+info: G12/Projection.lean:68:0: 'G12.Projection.pairVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Projection.lean:69:0: 'G12.Projection.diff_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Projection.lean:106:0: 'G12.Projection.entry_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Projection.lean:107:0: 'G12.Projection.sum_by_momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Projection.lean:154:0: 'G12.Projection.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Projection.lean:216:0: 'G12.Projection.diag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Projection.lean:271:0: 'G12.Projection.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Projection.lean:272:0: 'G12.Projection.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2939/2951] Built G12.ColumnSplit (2.4s)
+info: G12/ColumnSplit.lean:217:0: 'G12.Finite.block_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/ColumnSplit.lean:218:0: 'G12.Finite.blockB_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/ColumnSplit.lean:219:0: 'G12.Finite.secondEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2940/2951] Built G12.Upper (1.9s)
+info: G12/Upper.lean:44:0: 'G12.Rect.tr_bound_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2941/2951] Built G12.Bridge (2.1s)
+info: G12/Bridge.lean:106:0: 'G12.Finite.transfer_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Bridge.lean:107:0: 'G12.Finite.u_sq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2942/2951] Built G12.Cross (2.3s)
+info: G12/Cross.lean:134:0: 'G12.Cross.a_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Cross.lean:135:0: 'G12.Cross.cross_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2943/2951] Built G12.QBase (2.5s)
+info: G12/QBase.lean:219:0: 'G12.Finite.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/QBase.lean:220:0: 'G12.Finite.blockQ_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/QBase.lean:221:0: 'G12.Finite.fourth_plus_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2944/2951] Built G12.Moment480 (3.0s)
+info: G12/Moment480.lean:80:0: 'G12.M480.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2945/2951] Built G12.QConnect (2.1s)
+info: G12/QConnect.lean:66:0: 'G12.Finite.small_given_AB' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2946/2951] Built G12.Local480 (2.6s)
+info: G12/Local480.lean:233:0: 'G12.Rect.tr480' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Local480.lean:256:0: 'G12.Finite.count480' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2947/2951] Built G12.Close (1.9s)
+info: G12/Close.lean:28:0: 'G12.Finite.b_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: G12/Close.lean:29:0: 'G12.Finite.seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2948/2951] Built G12.Final (1.0s)
+info: G12/Final.lean:26:0: G12.green12_one_seventh {G : Type} [AddCommGroup G] [Fintype G] (A : Finset G) (hA : Fintype.card G ≤ 7 * A.card) :
+  A.card ^ 15 ≤
+    Fintype.card G ^ 5 * {p | ∀ (i : Fin 5), p.1 i + p.2 i ∈ A ∧ p.1 i + p.2 (i + 1) ∈ A ∧ p.1 i + p.2 (i + 2) ∈ A}.card
+info: G12/Final.lean:27:0: 'G12.green12_one_seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2949/2951] Built G12.Final480 (1.8s)
+info: G12/Final480.lean:22:0: G12.green12_order_480 {G : Type} [AddCommGroup G] [Fintype G] (A : Finset G) (hsize : Fintype.card G ≤ 480) :
+  A.card ^ 15 ≤
+    Fintype.card G ^ 5 * {p | ∀ (i : Fin 5), p.1 i + p.2 i ∈ A ∧ p.1 i + p.2 (i + 1) ∈ A ∧ p.1 i + p.2 (i + 2) ∈ A}.card
+info: G12/Final480.lean:23:0: 'G12.green12_order_480' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2950/2951] Built G12 (1.5s)
+Build completed successfully (2951 jobs).

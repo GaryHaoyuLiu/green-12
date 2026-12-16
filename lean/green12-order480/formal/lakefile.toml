@@ -1,0 +1,46 @@
+name = "green12"
+version = "0.1.0"
+defaultTargets = ["G12"]
+
+[[require]]
+name = "plausible"
+path = "mathlib4-4.30.0/.lake/packages/plausible"
+
+[[require]]
+name = "LeanSearchClient"
+path = "mathlib4-4.30.0/.lake/packages/LeanSearchClient"
+
+[[require]]
+name = "importGraph"
+path = "mathlib4-4.30.0/.lake/packages/importGraph"
+
+[[require]]
+name = "proofwidgets"
+path = "mathlib4-4.30.0/.lake/packages/proofwidgets"
+
+[[require]]
+name = "aesop"
+path = "mathlib4-4.30.0/.lake/packages/aesop"
+
+[[require]]
+name = "Qq"
+path = "mathlib4-4.30.0/.lake/packages/Qq"
+
+[[require]]
+name = "batteries"
+path = "mathlib4-4.30.0/.lake/packages/batteries"
+
+[[require]]
+name = "Cli"
+path = "mathlib4-4.30.0/.lake/packages/Cli"
+
+[[require]]
+name = "mathlib"
+path = "mathlib4-4.30.0"
+
+[[lean_lib]]
+name = "G12"
+
+[[require]]
+name = "green_verify"
+path = "../verify"
