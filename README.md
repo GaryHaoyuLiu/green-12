@@ -59,3 +59,7 @@ The Lean theorem `G12.green12_four_over_35` proves Green #12 in every finite abe
 ## Density at least 1/9
 
 The count inequality is verified in Lean for every finite abelian group with density at least 1/9, including equality. This is not the unrestricted conjecture. See the [proof notes](research/green-ninth.md) and [Lean source and replay instructions](artifacts/green12-ninth.zip).
+
+## Density at least 2/19
+
+The count inequality is verified in Lean for every finite abelian group with density at least 2/19, including equality. This is not the unrestricted conjecture. See the [proof notes](research/green-2of19.md) and [Lean source and replay instructions](artifacts/green12-2of19.zip).
