@@ -71,3 +71,7 @@ For an elementary binary group and one nontrivial character, the compressed coun
 ## Supplement: sparse regular hosts with a spectral bound
 
 A Lean-verified conditional result for square regular bipartite incidence matrices, including certain sparse cases with no fixed density floor. It requires the spectral and size hypotheses in the [proof notes](research/green-cheby-flat.md); see also the [Lean source](artifacts/green12-cheby-flat.zip). It does not change the unrestricted or universal density status.
+
+## Supplement: affine graphs with surjective slope differences
+
+A Lean-verified bound for the original fifteen constraints when the subset is an affine graph with pairwise surjective slope differences. The [proof notes](research/green-pencils.md) and [Lean source](artifacts/green12-pencils-v1.zip) state the structural hypothesis and strict surplus. This does not change the universal density threshold.
