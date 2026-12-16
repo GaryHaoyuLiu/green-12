@@ -51,3 +51,7 @@ The Lean theorem `G12.green12_three_over_25` proves Green #12 in every finite ab
 ## Density at least 5/43
 
 The Lean theorem `G12.green12_five_over_43` proves Green #12 in every finite abelian group when `5 * |G| <= 43 * |A|`, including equality. This improves 3/25 and does not settle the unrestricted problem. See the [proof notes](research/green-5of43.md) and [Lean source and replay instructions](artifacts/green12-5of43.zip).
+
+## Density at least 4/35
+
+The Lean theorem `G12.green12_four_over_35` proves Green #12 in every finite abelian group when `4 * |G| <= 35 * |A|`, including equality. This improves 5/43 and does not settle the unrestricted problem. See the [proof notes](research/green-4of35.md) and [Lean source and replay instructions](artifacts/green12-4of35.zip).
