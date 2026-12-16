@@ -31,3 +31,7 @@ See the [supplement index](supplement-20261216/INDEX.md) for new Lean reductions
 ## Group order at most 640
 
 The Lean theorem `G12.green12_order_640` proves Green #12 for every finite abelian group of order at most 640, with no density restriction. This extends the previous order-480 result and does not settle the unrestricted problem. [Download the Lean source and replay instructions](artifacts/green12-order640.zip).
+
+## Density at least 1/8
+
+The Lean theorem `G12.green12_one_eighth` proves Green #12 whenever the subset has density at least 1/8, including equality, in an arbitrary finite abelian group. This improves the previous 10/77 density threshold but does not settle the unrestricted problem. See the [proof notes](research/green-eighth.md) and [Lean source and replay instructions](artifacts/green12-eighth.zip).
