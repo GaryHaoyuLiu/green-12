@@ -75,3 +75,11 @@ A Lean-verified conditional result for square regular bipartite incidence matric
 ## Supplement: affine graphs with surjective slope differences
 
 A Lean-verified bound for the original fifteen constraints when the subset is an affine graph with pairwise surjective slope differences. The [proof notes](research/green-pencils.md) and [Lean source](artifacts/green12-pencils-v1.zip) state the structural hypothesis and strict surplus. This does not change the universal density threshold.
+
+## Supplement: Two independent binary winding constraints
+
+The normalized count retaining two independent sign character constraints is verified in Lean for arbitrary finite abelian groups and identical mean-one nonnegative weights. It is not the unrestricted count when the common kernel is nontrivial. See the [proof notes](research/green-two-bit-v1.md) and [Lean source](artifacts/green12-two-bit-v1.zip).
+
+## Supplement: Signed axis-removal for sparse regular hosts
+
+A Lean-verified sufficient condition for the original count in regular bipartite graphs, using spectral bounds and a signed fourth trace. This requires structural hypotheses and does not lower the universal density threshold. See the [proof notes](research/green-axis.md) and [Lean source](artifacts/green12-axis.zip).
