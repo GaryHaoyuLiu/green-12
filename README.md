@@ -23,3 +23,7 @@ For the primary theorem bundles, unzip the relevant archive and run `bash check.
 For the 1/7 result, [additional independent checks](audit/) re-express the original count with different Lean formulations and verify a strict example right at the density boundary. This excludes reading the result as an identity. The manuscript treats only the frozen 1/7 result and gives the proof in ordinary mathematical notation. For structural snapshots without a `check.sh`, follow their own README.
 
 Public snapshot: 2026-12-15. No repository-wide license has been selected.
+
+## Supplement: 2026-12-16
+
+See the [supplement index](supplement-20261216/INDEX.md) for new Lean reductions, conditional bounds, and verified smaller-density examples.
