@@ -83,3 +83,7 @@ The normalized count retaining two independent sign character constraints is ver
 ## Supplement: Signed axis-removal for sparse regular hosts
 
 A Lean-verified sufficient condition for the original count in regular bipartite graphs, using spectral bounds and a signed fourth trace. This requires structural hypotheses and does not lower the universal density threshold. See the [proof notes](research/green-axis.md) and [Lean source](artifacts/green12-axis.zip).
+
+## Verified closeout packages
+
+[Scope and downloads for the five Lean-verified packages](research/green-verified-closeout.md). These are partial results; the unrestricted problem remains open in this repository.
